@@ -1,11 +1,6 @@
-export type ExecutionMode = 'autonomous' | 'approval' | 'manual';
-
-export type IntentType = 'communication' | 'content_generation' | 'task_automation';
-
-export interface ActionPayload {
-  id: string;
-  intent: IntentType;
-  preferredMode: ExecutionMode;
-  payload: Record<string, any>;
-  status: 'pending_approval' | 'approved' | 'manual_override';
+export interface ExternalData {
+sourceName: string;
+sourceType: 'api' | 'database' | 'document';
+content: string;
+metadata?: Record<string, any>;
 }
