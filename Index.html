@@ -1,0 +1,29 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Factory</title>
+</head>
+<body>
+    <button id="actionBtn">Execute</button>
+    <div id="output"></div>
+
+    <script>
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const outputDiv = document.getElementById('output');
+            outputDiv.innerText = 'Running...';
+            try {
+                const response = await fetch('http://127.0.0.1:8000/execute', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: 'test' })
+                });
+                const data = await response.json();
+                outputDiv.innerText = JSON.stringify(data);
+            } catch (error) {
+                outputDiv.innerText = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>
